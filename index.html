@@ -1,0 +1,1381 @@
+<!--
+  BabyCakes Cafe — Augusta, GA
+  Assumptions:
+  1. Hours are placeholders (Tue–Sat 7am–6pm, Sun 8am–3pm, Mon closed) — owner Tiara confirms real schedule.
+  2. Menu items/prices are bakery placeholders for layout — owner swaps real items & prices.
+  3. Art direction: cocoa + raspberry frosting + buttercream gold on blush paper; Fraunces + Manrope — warm, appetizing, not cream/terracotta cliché.
+  4. Map uses Google Maps directions link (no iframe embed) to stay self-contained; gallery slots are labeled placeholders for real photos.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BabyCakes Cafe | Bakery in Augusta, GA</title>
+  <meta name="description" content="Fresh bakery in Augusta, GA. Cupcakes, cakes, and comfort food — dine-in or takeout. See the menu, hours, and find us on Shartom Dr.">
+  <meta property="og:title" content="BabyCakes Cafe | Augusta, GA">
+  <meta property="og:description" content="Warm, homemade bakery treats from owner Tiara. Menu, hours, and location at 604 Shartom Dr, Augusta.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232C1810'/%3E%3Ccircle cx='16' cy='18' r='7' fill='%23C73E6A'/%3E%3Cpath d='M10 14c2-4 4-6 6-6s4 2 6 6' fill='none' stroke='%23F5C842' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='2' fill='%23F5C842'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cocoa: #2C1810;
+      --cocoa-soft: #3D2418;
+      --blush: #FFF5F7;
+      --blush-deep: #F8E4EA;
+      --raspberry: #C73E6A;
+      --raspberry-deep: #9E2D52;
+      --butter: #F5C842;
+      --butter-soft: #FBE8A0;
+      --mint: #2F6B5A;
+      --muted: #6B4E55;
+      --line: rgba(44, 24, 16, 0.12);
+      --max: 1100px;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Manrope", system-ui, sans-serif;
+      --radius: 12px;
+      --shadow: 0 20px 50px rgba(44, 24, 16, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--cocoa);
+      background: var(--blush);
+      overflow-x: hidden;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    ul { list-style: none; }
+    address { font-style: normal; }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--raspberry);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      z-index: 1000;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    .wrap {
+      width: min(100% - 2rem, var(--max));
+      margin-inline: auto;
+    }
+
+    /* —— Nav —— */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(44, 24, 16, 0.94);
+      backdrop-filter: blur(12px);
+      color: var(--blush);
+      border-bottom: 1px solid rgba(255, 245, 247, 0.08);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      width: min(100% - 2rem, var(--max));
+      margin-inline: auto;
+    }
+
+    .nav__brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .nav__brand small {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--butter);
+      margin-top: 0.15rem;
+    }
+
+    .nav__toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0.5rem;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav__toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--blush);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+    .nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav__links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--cocoa);
+      padding: 0.5rem 1rem 1.25rem;
+      flex-direction: column;
+      gap: 0.25rem;
+      border-bottom: 1px solid rgba(255, 245, 247, 0.08);
+    }
+    .nav.is-open .nav__links { display: flex; }
+
+    .nav__links a {
+      padding: 0.75rem 0.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 8px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav__links a:hover,
+    .nav__links a:focus-visible {
+      background: rgba(255, 245, 247, 0.08);
+      color: var(--butter);
+      outline: none;
+    }
+
+    .nav__cta {
+      display: none;
+      background: var(--raspberry);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .nav__cta:hover,
+    .nav__cta:focus-visible {
+      background: var(--raspberry-deep);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    @media (min-width: 800px) {
+      .nav__toggle { display: none; }
+      .nav__links {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.15rem;
+        background: transparent;
+        padding: 0;
+        border: none;
+      }
+      .nav__links a { padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+      .nav__cta { display: inline-flex; }
+    }
+
+    /* —— Buttons —— */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      min-height: 48px;
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--butter);
+      outline-offset: 3px;
+    }
+    .btn--primary {
+      background: var(--raspberry);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(199, 62, 106, 0.35);
+    }
+    .btn--primary:hover {
+      background: var(--raspberry-deep);
+      transform: translateY(-2px);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 245, 247, 0.45);
+    }
+    .btn--ghost:hover {
+      background: rgba(255, 245, 247, 0.1);
+      border-color: #fff;
+    }
+    .btn--dark {
+      background: var(--cocoa);
+      color: var(--blush);
+    }
+    .btn--dark:hover {
+      background: var(--cocoa-soft);
+      transform: translateY(-2px);
+    }
+    .btn--outline {
+      background: transparent;
+      color: var(--cocoa);
+      border: 2px solid var(--cocoa);
+    }
+    .btn--outline:hover {
+      background: var(--cocoa);
+      color: var(--blush);
+    }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: min(100vh, 820px);
+      display: flex;
+      align-items: flex-end;
+      color: #fff;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 20%, rgba(199, 62, 106, 0.45), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 15% 80%, rgba(245, 200, 66, 0.25), transparent 50%),
+        linear-gradient(165deg, #1a0e0a 0%, #3D2418 42%, #5a2038 100%);
+    }
+
+    .hero__pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image:
+        radial-gradient(circle at 20% 30%, var(--butter) 1.5px, transparent 1.6px),
+        radial-gradient(circle at 80% 70%, var(--raspberry) 1.5px, transparent 1.6px);
+      background-size: 48px 48px, 64px 64px;
+      pointer-events: none;
+    }
+
+    .hero__frost {
+      position: absolute;
+      right: -8%;
+      top: 8%;
+      width: min(52vw, 420px);
+      height: min(52vw, 420px);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 35%, #fff 0%, var(--blush-deep) 28%, var(--raspberry) 58%, var(--raspberry-deep) 100%);
+      opacity: 0.55;
+      filter: blur(2px);
+      animation: floatCake 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero__frost::after {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      border: 3px dashed rgba(245, 200, 66, 0.5);
+    }
+
+    @keyframes floatCake {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-18px) rotate(2deg); }
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+      padding: 5.5rem 0 3.5rem;
+    }
+
+    .hero__brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.75rem, 10vw, 5.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      max-width: 12ch;
+      animation: riseIn 0.9s ease both;
+    }
+
+    .hero__brand em {
+      font-style: italic;
+      color: var(--butter);
+      font-weight: 600;
+    }
+
+    .hero__lead {
+      font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+      max-width: 34ch;
+      color: rgba(255, 245, 247, 0.88);
+      margin-bottom: 1.75rem;
+      font-weight: 500;
+      animation: riseIn 0.9s ease 0.12s both;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      animation: riseIn 0.9s ease 0.24s both;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* —— Hours —— */
+    .hours {
+      background: var(--butter);
+      color: var(--cocoa);
+      padding: 1.75rem 0;
+      border-bottom: 3px solid var(--cocoa);
+    }
+
+    .hours__inner {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .hours__label {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hours__note {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .hours__grid {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .hours__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(44, 24, 16, 0.2);
+    }
+    .hours__row:last-child { border-bottom: none; }
+    .hours__row span:last-child { font-weight: 800; white-space: nowrap; }
+    .hours__row.is-closed span:last-child { color: var(--raspberry-deep); }
+
+    @media (min-width: 700px) {
+      .hours__inner {
+        grid-template-columns: 1fr 1.4fr;
+        align-items: center;
+        gap: 2.5rem;
+      }
+      .hours__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.35rem 2rem;
+      }
+    }
+
+    /* —— Section shared —— */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section__eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--raspberry);
+      margin-bottom: 0.65rem;
+    }
+
+    .section__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .section__lead {
+      max-width: 42ch;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 2.25rem;
+    }
+
+    /* —— Menu —— */
+    .menu {
+      background: var(--blush);
+    }
+
+    .menu__cats {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .menu__cat-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--raspberry);
+      display: inline-block;
+    }
+
+    .menu__list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .menu__item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.35rem 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .menu__item-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .menu__item-desc {
+      grid-column: 1 / -1;
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    .menu__item-price {
+      font-weight: 800;
+      color: var(--raspberry);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .menu__disclaimer {
+      margin-top: 2rem;
+      padding: 1rem 1.15rem;
+      background: var(--blush-deep);
+      border-left: 4px solid var(--butter);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    @media (min-width: 800px) {
+      .menu__cats {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 3rem;
+      }
+      .menu__cats > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 520px;
+      }
+    }
+
+    /* —— About —— */
+    .about {
+      background: var(--cocoa);
+      color: var(--blush);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(199, 62, 106, 0.35), transparent 70%);
+      top: -80px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .about .section__eyebrow { color: var(--butter); }
+    .about .section__lead { color: rgba(255, 245, 247, 0.72); }
+
+    .about__grid {
+      display: grid;
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about__copy p {
+      margin-bottom: 1rem;
+      max-width: 48ch;
+      color: rgba(255, 245, 247, 0.88);
+      font-weight: 500;
+    }
+
+    .about__copy p:last-child { margin-bottom: 0; }
+
+    .about__panel {
+      background: rgba(255, 245, 247, 0.06);
+      border: 1px solid rgba(255, 245, 247, 0.12);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .about__panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--butter);
+    }
+
+    .about__panel ul {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .about__panel li {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255, 245, 247, 0.85);
+    }
+
+    .about__panel li svg {
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+      color: var(--butter);
+    }
+
+    @media (min-width: 800px) {
+      .about__grid {
+        grid-template-columns: 1.3fr 1fr;
+        align-items: start;
+        gap: 3rem;
+      }
+    }
+
+    /* —— Gallery —— */
+    .gallery {
+      background: var(--blush-deep);
+    }
+
+    .gallery__grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    .gallery__slot {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, var(--blush) 0%, #f0c8d4 45%, #e8a0b4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      border: 2px dashed rgba(44, 24, 16, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery__slot:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery__slot:nth-child(2) {
+      background: linear-gradient(145deg, #fff8e8 0%, var(--butter-soft) 50%, #f0c060 100%);
+    }
+    .gallery__slot:nth-child(3) {
+      background: linear-gradient(145deg, #f5ebe3 0%, #d4a574 55%, #8b5a3c 100%);
+    }
+    .gallery__slot:nth-child(4) {
+      background: linear-gradient(145deg, #fff 0%, #f5d0dc 40%, var(--raspberry) 100%);
+    }
+    .gallery__slot:nth-child(5) {
+      background: linear-gradient(145deg, #e8f5f0 0%, #a8d4c4 50%, var(--mint) 100%);
+    }
+    .gallery__slot:nth-child(6) {
+      background: linear-gradient(145deg, var(--blush) 0%, #c73e6a55 60%, var(--cocoa) 100%);
+    }
+
+    .gallery__icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 0.75rem;
+      opacity: 0.7;
+    }
+
+    .gallery__label {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--cocoa);
+      margin-bottom: 0.35rem;
+    }
+
+    .gallery__hint {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      max-width: 22ch;
+    }
+
+    @media (min-width: 560px) {
+      .gallery__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 900px) {
+      .gallery__grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* —— Location —— */
+    .location {
+      background: var(--blush);
+    }
+
+    .location__grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .location__card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .location__card h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .location__detail {
+      display: flex;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+      align-items: flex-start;
+    }
+
+    .location__detail svg {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      color: var(--raspberry);
+      margin-top: 0.15rem;
+    }
+
+    .location__detail strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .location__detail a {
+      font-weight: 700;
+      color: var(--cocoa);
+      border-bottom: 2px solid var(--butter);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .location__detail a:hover,
+    .location__detail a:focus-visible {
+      color: var(--raspberry);
+      border-color: var(--raspberry);
+      outline: none;
+    }
+
+    .location__map {
+      border-radius: var(--radius);
+      min-height: 280px;
+      background:
+        linear-gradient(160deg, var(--blush-deep), #e8d0d8),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 12px,
+          rgba(44, 24, 16, 0.04) 12px,
+          rgba(44, 24, 16, 0.04) 24px
+        );
+      border: 2px dashed rgba(44, 24, 16, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      gap: 1rem;
+    }
+
+    .location__map p {
+      font-weight: 600;
+      color: var(--muted);
+      max-width: 28ch;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 800px) {
+      .location__grid {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: stretch;
+      }
+      .location__map { min-height: 100%; }
+    }
+
+    /* —— Visit CTA —— */
+    .visit {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(245, 200, 66, 0.35), transparent 50%),
+        radial-gradient(ellipse at 90% 20%, rgba(199, 62, 106, 0.2), transparent 45%),
+        var(--butter);
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .visit__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+      color: var(--cocoa);
+    }
+
+    .visit__lead {
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 1.75rem;
+      max-width: 36ch;
+      margin-inline: auto;
+    }
+
+    .visit__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    /* —— FAQ —— */
+    .faq {
+      background: var(--blush);
+    }
+
+    .faq__list {
+      display: grid;
+      gap: 0.65rem;
+      max-width: 720px;
+    }
+
+    .faq__item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .faq__q {
+      width: 100%;
+      text-align: left;
+      padding: 1.1rem 1.25rem;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 52px;
+    }
+
+    .faq__q:hover,
+    .faq__q:focus-visible {
+      color: var(--raspberry);
+      outline: none;
+    }
+
+    .faq__icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      color: var(--raspberry);
+    }
+
+    .faq__item.is-open .faq__icon { transform: rotate(45deg); }
+
+    .faq__a {
+      display: none;
+      padding: 0 1.25rem 1.15rem;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .faq__item.is-open .faq__a { display: block; }
+
+    /* —— Footer —— */
+    .footer {
+      background: var(--cocoa);
+      color: rgba(255, 245, 247, 0.75);
+      padding: 3rem 0 2rem;
+    }
+
+    .footer__grid {
+      display: grid;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer__brand {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer__tag {
+      font-size: 0.9rem;
+      max-width: 28ch;
+    }
+
+    .footer h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--butter);
+      margin-bottom: 0.75rem;
+      font-weight: 800;
+    }
+
+    .footer a {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      transition: color 0.2s ease;
+    }
+    .footer a:hover,
+    .footer a:focus-visible {
+      color: var(--butter);
+      outline: none;
+    }
+
+    .footer__bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 245, 247, 0.1);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 700px) {
+      .footer__grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+
+    /* —— Reveal —— */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top">
+        BabyCakes Cafe
+        <small>Augusta, GA</small>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="nav-menu" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#hours">Hours</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Location</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav__cta" href="tel:+17065044686">Call us</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="Welcome">
+      <div class="hero__pattern" aria-hidden="true"></div>
+      <div class="hero__frost" aria-hidden="true"></div>
+      <div class="hero__content">
+        <h1 class="hero__brand">Baby<em>Cakes</em> Cafe</h1>
+        <p class="hero__lead">Fresh bakery treats and comfort food for Augusta — made with care by Tiara, ready for dine-in or takeout.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#menu">See the menu</a>
+          <a class="btn btn--ghost" href="#location">Find us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hours" id="hours" aria-labelledby="hours-title">
+      <div class="wrap hours__inner">
+        <div>
+          <h2 class="hours__label" id="hours-title">When we're open</h2>
+          <p class="hours__note">Placeholder hours — confirm with the cafe before you visit.</p>
+        </div>
+        <div class="hours__grid">
+          <div class="hours__row is-closed"><span>Monday</span><span>Closed</span></div>
+          <div class="hours__row"><span>Tuesday</span><span>7:00 AM – 6:00 PM</span></div>
+          <div class="hours__row"><span>Wednesday</span><span>7:00 AM – 6:00 PM</span></div>
+          <div class="hours__row"><span>Thursday</span><span>7:00 AM – 6:00 PM</span></div>
+          <div class="hours__row"><span>Friday</span><span>7:00 AM – 6:00 PM</span></div>
+          <div class="hours__row"><span>Saturday</span><span>7:00 AM – 6:00 PM</span></div>
+          <div class="hours__row"><span>Sunday</span><span>8:00 AM – 3:00 PM</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <p class="section__eyebrow reveal">What we're baking</p>
+        <h2 class="section__title reveal" id="menu-title">The menu</h2>
+        <p class="section__lead reveal">Cupcakes, cakes, and everyday favorites. Prices below are placeholders so you can see the layout — Tiara will swap in the real list.</p>
+
+        <div class="menu__cats">
+          <div class="reveal">
+            <h3 class="menu__cat-title">Cupcakes &amp; sweets</h3>
+            <ul class="menu__list">
+              <li class="menu__item">
+                <span class="menu__item-name">Classic Vanilla Cupcake</span>
+                <span class="menu__item-price">$3.50</span>
+                <span class="menu__item-desc">Soft vanilla cake, buttercream swirl — the everyday favorite.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Chocolate Fudge Cupcake</span>
+                <span class="menu__item-price">$3.75</span>
+                <span class="menu__item-desc">Rich cocoa cake topped with fudge frosting.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Red Velvet Cupcake</span>
+                <span class="menu__item-price">$4.00</span>
+                <span class="menu__item-desc">Tangy cream cheese frosting, bakery-case classic.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Seasonal Specialty Cupcake</span>
+                <span class="menu__item-price">$4.50</span>
+                <span class="menu__item-desc">Rotating flavor — ask what's in the case today.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal">
+            <h3 class="menu__cat-title">Cakes &amp; cookies</h3>
+            <ul class="menu__list">
+              <li class="menu__item">
+                <span class="menu__item-name">Slice of Layer Cake</span>
+                <span class="menu__item-price">$6.00</span>
+                <span class="menu__item-desc">By-the-slice — chocolate, vanilla, or the day's special.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Custom Celebration Cake</span>
+                <span class="menu__item-price">From $45</span>
+                <span class="menu__item-desc">Call ahead to order for birthdays, showers, and parties.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Fresh-Baked Cookies (3)</span>
+                <span class="menu__item-price">$4.50</span>
+                <span class="menu__item-desc">Chocolate chip, sugar, or oatmeal — warm when we can.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Brownie Square</span>
+                <span class="menu__item-price">$3.25</span>
+                <span class="menu__item-desc">Dense, fudgy, and made for sharing (or not).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal">
+            <h3 class="menu__cat-title">Savory &amp; drinks</h3>
+            <ul class="menu__list">
+              <li class="menu__item">
+                <span class="menu__item-name">Breakfast Sandwich</span>
+                <span class="menu__item-price">$7.50</span>
+                <span class="menu__item-desc">Egg, cheese, and your choice of protein on a fresh roll.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Soup of the Day</span>
+                <span class="menu__item-price">$6.00</span>
+                <span class="menu__item-desc">Homestyle bowl — ask what's simmering.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Fresh Brewed Coffee</span>
+                <span class="menu__item-price">$2.75</span>
+                <span class="menu__item-desc">Hot cup to go with your pastry.</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__item-name">Iced Tea / Soft Drink</span>
+                <span class="menu__item-price">$2.50</span>
+                <span class="menu__item-desc">Cold drinks for the Augusta heat.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="menu__disclaimer reveal">Menu items and prices are placeholders for the website layout. Owner will replace with real offerings and current pricing. Call <a href="tel:+17065044686">(706) 504-4686</a> for today's specials or custom cake orders.</p>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about__grid">
+        <div class="about__copy reveal">
+          <p class="section__eyebrow">Our story</p>
+          <h2 class="section__title" id="about-title">Baked with heart in Augusta</h2>
+          <p class="section__lead">BabyCakes Cafe is Tiara's neighborhood bakery — the kind of place where the case looks good and the welcome feels real.</p>
+          <p>We're here for the locals who want something fresh: a cupcake after work, a cake for the weekend celebration, or a quick bite you can take to go. No fuss — just good food made for this community.</p>
+          <p>Whether you're dining in or grabbing takeout on Shartom Drive, pull up, say hello, and leave with something sweet.</p>
+        </div>
+        <aside class="about__panel reveal" aria-label="Why visit">
+          <h3>Why folks stop by</h3>
+          <ul>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Fresh bakery case every day we open
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Dine-in or takeout — your call
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Custom cakes when you plan ahead
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Local Augusta hospitality from Tiara
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <p class="section__eyebrow reveal">A taste of the case</p>
+        <h2 class="section__title reveal" id="gallery-title">Food gallery</h2>
+        <p class="section__lead reveal">Photo slots ready for your real shots. Drop in cupcakes, cakes, the counter, and the vibe — labeled so you know what goes where.</p>
+
+        <div class="gallery__grid">
+          <div class="gallery__slot reveal">
+            <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="20" cy="20" r="6" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="30" cy="14" r="2" fill="#2C1810"/>
+            </svg>
+            <p class="gallery__label">Photo: Signature cupcakes</p>
+            <p class="gallery__hint">Replace with a close-up of your best cupcake lineup</p>
+          </div>
+          <div class="gallery__slot reveal">
+            <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="20" cy="20" r="6" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="30" cy="14" r="2" fill="#2C1810"/>
+            </svg>
+            <p class="gallery__label">Photo: Layer cake slice</p>
+            <p class="gallery__hint">Replace with a plated cake slice or whole cake</p>
+          </div>
+          <div class="gallery__slot reveal">
+            <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="20" cy="20" r="6" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="30" cy="14" r="2" fill="#2C1810"/>
+            </svg>
+            <p class="gallery__label">Photo: Bakery case</p>
+            <p class="gallery__hint">Replace with the display case full of treats</p>
+          </div>
+          <div class="gallery__slot reveal">
+            <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="20" cy="20" r="6" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="30" cy="14" r="2" fill="#2C1810"/>
+            </svg>
+            <p class="gallery__label">Photo: Cookies &amp; brownies</p>
+            <p class="gallery__hint">Replace with cookies, brownies, or tray sweets</p>
+          </div>
+          <div class="gallery__slot reveal">
+            <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="20" cy="20" r="6" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="30" cy="14" r="2" fill="#2C1810"/>
+            </svg>
+            <p class="gallery__label">Photo: Savory / breakfast</p>
+            <p class="gallery__hint">Replace with a sandwich, soup, or lunch plate</p>
+          </div>
+          <div class="gallery__slot reveal">
+            <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="20" cy="20" r="6" stroke="#2C1810" stroke-width="2"/>
+              <circle cx="30" cy="14" r="2" fill="#2C1810"/>
+            </svg>
+            <p class="gallery__label">Photo: Cafe interior</p>
+            <p class="gallery__hint">Replace with seating, counter, or storefront vibe</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section location" id="location" aria-labelledby="location-title">
+      <div class="wrap">
+        <p class="section__eyebrow reveal">Come see us</p>
+        <h2 class="section__title reveal" id="location-title">Location &amp; contact</h2>
+        <p class="section__lead reveal">We're on Shartom Drive in Augusta. Call ahead for custom cakes or to check what's fresh today.</p>
+
+        <div class="location__grid">
+          <div class="location__card reveal">
+            <h3>BabyCakes Cafe</h3>
+            <div class="location__detail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <div>
+                <strong>Address</strong>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=604+Shartom+Dr,+Augusta,+GA+30907" target="_blank" rel="noopener noreferrer">604 Shartom Dr<br>Augusta, GA 30907</a>
+              </div>
+            </div>
+            <div class="location__detail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v2a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 013.1 5.2 2 2 0 015.1 3h2a2 2 0 012 1.7c.1.9.3 1.8.6 2.6a2 2 0 01-.5 2.1L8.1 10.5a16 16 0 006 6l1.1-1.1a2 2 0 012.1-.5c.8.3 1.7.5 2.6.6a2 2 0 011.7 2z"/></svg>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+17065044686">(706) 504-4686</a>
+              </div>
+            </div>
+            <div class="location__detail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 6l8 7 8-7"/></svg>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:babycakescupcakesga@gmail.com">babycakescupcakesga@gmail.com</a>
+              </div>
+            </div>
+            <p style="margin-top:1rem;">
+              <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=604+Shartom+Dr,+Augusta,+GA+30907" target="_blank" rel="noopener noreferrer">Get directions</a>
+            </p>
+          </div>
+
+          <div class="location__map reveal" role="img" aria-label="Map placeholder for 604 Shartom Dr, Augusta GA">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C73E6A" stroke-width="1.75" aria-hidden="true">
+              <path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            <p>Map placeholder — tap Get directions for Google Maps to 604 Shartom Dr.</p>
+            <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=604+Shartom+Dr,+Augusta,+GA+30907" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <h2 class="visit__title reveal" id="visit-title">Hungry yet?</h2>
+        <p class="visit__lead reveal">See the menu, check the hours, then come by — or call and we'll help you order.</p>
+        <div class="visit__actions reveal">
+          <a class="btn btn--dark" href="tel:+17065044686">Call (706) 504-4686</a>
+          <a class="btn btn--outline" href="#menu">Back to menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <p class="section__eyebrow reveal">Quick answers</p>
+        <h2 class="section__title reveal" id="faq-title">FAQ</h2>
+        <p class="section__lead reveal">A few things locals usually ask before their first visit.</p>
+
+        <div class="faq__list">
+          <div class="faq__item reveal">
+            <button class="faq__q" type="button" aria-expanded="false">
+              Do you offer dine-in and takeout?
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq__a">Yes — grab a seat or take it to go. Call ahead if you're picking up a larger order or a custom cake.</div>
+          </div>
+          <div class="faq__item reveal">
+            <button class="faq__q" type="button" aria-expanded="false">
+              Can I order a custom cake?
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq__a">Absolutely. Call (706) 504-4686 or email babycakescupcakesga@gmail.com with the date, size, and flavor you have in mind. Advance notice helps us get it right.</div>
+          </div>
+          <div class="faq__item reveal">
+            <button class="faq__q" type="button" aria-expanded="false">
+              Are the menu prices on this site final?
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq__a">Not yet — items and prices here are placeholders so the page looks complete. We'll update them with the real menu. When in doubt, call or ask at the counter.</div>
+          </div>
+          <div class="faq__item reveal">
+            <button class="faq__q" type="button" aria-expanded="false">
+              Where are you located?
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="faq__a">604 Shartom Dr, Augusta, GA 30907. Use the Get directions button above for turn-by-turn navigation.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand">BabyCakes Cafe</p>
+          <p class="footer__tag">Fresh bakery treats for Augusta — dine-in or takeout, made with care by Tiara.</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=604+Shartom+Dr,+Augusta,+GA+30907" target="_blank" rel="noopener noreferrer">604 Shartom Dr, Augusta, GA 30907</a>
+          <a href="tel:+17065044686">(706) 504-4686</a>
+          <a href="mailto:babycakescupcakesga@gmail.com">Email us</a>
+        </div>
+        <div>
+          <h4>On this site</h4>
+          <a href="#menu">Menu</a>
+          <a href="#hours">Hours</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#location">Location</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="year"></span> BabyCakes Cafe. All rights reserved.</span>
+        <span>Augusta, Georgia</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var nav = document.getElementById("nav");
+      var toggle = nav.querySelector(".nav__toggle");
+      var links = nav.querySelectorAll(".nav__links a");
+      var year = document.getElementById("year");
+
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      function setOpen(open) {
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      toggle.addEventListener("click", function () {
+        setOpen(!nav.classList.contains("is-open"));
+      });
+
+      links.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setOpen(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") setOpen(false);
+      });
+
+      document.querySelectorAll(".faq__q").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.closest(".faq__item");
+          var open = !item.classList.contains("is-open");
+          document.querySelectorAll(".faq__item").forEach(function (el) {
+            el.classList.remove("is-open");
+            el.querySelector(".faq__q").setAttribute("aria-expanded", "false");
+          });
+          if (open) {
+            item.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

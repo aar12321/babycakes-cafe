@@ -1,0 +1,40 @@
+{
+  "business": "BabyCakes Cafe",
+  "art_direction": "Cocoa brown + raspberry frosting + buttercream gold on blush paper; Fraunces display + Manrope body; full-bleed dark cocoa hero with floating frosting orb — warm, appetizing, local bakery (not cream/terracotta cliché)",
+  "colors": {
+    "cocoa": "#2C1810",
+    "blush": "#FFF5F7",
+    "raspberry": "#C73E6A",
+    "butter": "#F5C842",
+    "mint": "#2F6B5A"
+  },
+  "sections": [
+    "sticky-nav",
+    "hero",
+    "hours",
+    "menu",
+    "about",
+    "gallery-placeholders",
+    "location-map",
+    "visit-cta",
+    "faq",
+    "footer"
+  ],
+  "assumptions": [
+    "Hours are placeholders: Tue–Sat 7am–6pm, Sun 8am–3pm, Mon closed — owner Tiara confirms real schedule",
+    "Menu items and prices are bakery placeholders for layout — owner replaces with real dishes/prices",
+    "Map uses Google Maps directions link rather than an embedded iframe to stay self-contained",
+    "Gallery uses labeled placeholder slots for real food/interior photos"
+  ],
+  "placeholders_for_client": [
+    "Real menu items and prices",
+    "Confirmed business hours",
+    "Six food/interior photos for gallery slots",
+    "Optional: Google Maps embed if preferred over link-out",
+    "Optional: social media links when available"
+  ],
+  "deploy": {
+    "primary": "replit-static",
+    "also_compatible": "github-pages"
+  }
+}

@@ -1,0 +1,14 @@
+entrypoint = "index.html"
+run = "python3 -m http.server 8000"
+hidden = [".git", ".claude", ".config"]
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+deploymentTarget = "static"
+publicDir = "."
+
+[[ports]]
+localPort = 8000
+externalPort = 80

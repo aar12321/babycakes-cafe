@@ -1,0 +1,83 @@
+AURZOSITES WEBSITE GENERATOR — SETUP & USAGE GUIDE
+====================================================
+
+This repo is a Claude Code workflow that generates complete, single-file
+client marketing websites (self-contained index.html, GitHub Pages-ready)
+from a short brief, with no manual clarifying questions along the way.
+
+It's two files:
+  CLAUDE.md                                  — standing build rules
+  .claude/skills/website-generator/SKILL.md  — the generation procedure
+
+
+STEP 1 — ONE-TIME SETUP
+========================
+
+1. Clone this repo, or download CLAUDE.md and
+   .claude/skills/website-generator/SKILL.md and drop them into your own
+   git repo in the same locations (CLAUDE.md at the root, SKILL.md at
+   that exact nested path).
+
+2. Open that folder in Claude Code and say:
+   "Read CLAUDE.md and SKILL.md and confirm you'll follow them on every
+   site build. Don't build anything yet."
+
+That's it — Claude Code auto-loads CLAUDE.md as project instructions and
+discovers SKILL.md as an invocable skill named "website-generator".
+
+
+STEP 2 — BUILD A SITE
+========================
+
+For every new client, copy the template below, fill in the blanks, and
+send it as a message to Claude Code:
+
+--------------------------------------------------
+PROMPT TEMPLATE — copy everything below the line
+--------------------------------------------------
+Use the website-generator skill: generate index.html following CLAUDE.md, run the QA checks, write manifest.json, then commit.
+
+Business name:
+What they do:
+Customers:
+#1 thing a visitor should do:
+Services/products:
+Brand personality:
+Colors:
+Contact details:
+Anything else:
+--------------------------------------------------
+
+Notes on filling it in:
+- Any field can be left blank. Claude will make a confident, professional
+  assumption instead of asking a follow-up question, and will note the key
+  assumptions in an HTML comment at the top of index.html and in
+  manifest.json.
+- "Anything else" is a good place for must-have sections, real prices,
+  hours, specific features, tone notes, or anything unusual about the
+  business.
+- If you're building multiple sites, give each one its own project folder
+  with its own copy of CLAUDE.md + SKILL.md (copied from this repo) — one
+  site per repo keeps each deploy independent on GitHub Pages.
+
+
+STEP 3 (OPTIONAL) — PUSH TO GITHUB
+========================
+Once a build finishes, you can just say:
+  "push it to <your-github-username>"
+(or "... — private" / "... — public")
+and Claude will create the GitHub repo and push, as long as the `gh` CLI
+is installed and authenticated to that account.
+
+
+WHAT TO EXPECT EACH TIME
+========================
+- One self-contained index.html: inline CSS/JS, inline SVG icons, no
+  external resources besides 1-2 Google Fonts. Works as-is on GitHub Pages.
+- A distinct art direction per site (palette, type pairing, layout rhythm)
+  — not a reused template with swapped colors.
+- A manifest.json listing the assumptions made and what the client still
+  needs to fill in (real photos, real prices, real testimonials, etc.).
+- A QA pass before commit: structural checks, then a live preview check
+  (desktop + mobile width, nav menu, forms, contrast) — this regularly
+  catches real bugs, so don't skip it if you're adapting this workflow.
